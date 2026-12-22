@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pencarian Agenda</title>
 
-    <script src="https://code.jquery.com/jquery-3.12.4.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/locales/id.global.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <style>
         * { box-sizing: border-box; }
@@ -259,7 +259,7 @@
                 $notification.hide().text('');
 
                 $.ajax({
-                    url: '{{ route("agenda.index") }}',
+                    url: '{{ route("agendas.index") }}',
                     type: 'GET',
                     data: { q: keyword },
                     dataType: 'json',

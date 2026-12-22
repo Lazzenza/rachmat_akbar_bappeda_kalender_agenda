@@ -1,42 +1,14 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AgendaController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('agenda.index');
+});
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    });
-
-Route::get('/agenda', [AgendaController::class, 'index'])->name('agenda.index');
-Route::get('/kalender', function () {
+Route::get('/agenda', function () {
     return view('agenda');
-})->name('kalender.index');
+})->name('agenda.index');
+
+Route::get('/api/agendas', [AgendaController::class, 'index'])->name('agendas.index');
